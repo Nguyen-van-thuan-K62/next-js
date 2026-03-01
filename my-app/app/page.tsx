@@ -18,6 +18,7 @@ export default function Home() {
     { id: 2, name: "MACBOOK PRO", price: "$1,599", img: "https://images.unsplash.com/photo-1517336714731-489689fd1ca4?q=80&w=800" },
     { id: 3, name: "IPHONE 15 MAX", price: "$1,199", img: "https://images.unsplash.com/photo-1696446701796-da61225697cc?q=80&w=800" },
     { id: 4, name: "PLAYSTATION 6", price: "$599", img: "https://images.unsplash.com/photo-1606144042614-b0a562e54830?q=80&w=800" },
+    { id: 5, name: "XBOX SERIES Z", price: "$499", img: "https://images.unsplash.com/photo-1612832021088-9c1b0e7a2c3e?q=80&w=800" },
   ];
 
   useGSAP(() => {
@@ -42,16 +43,21 @@ export default function Home() {
     });
 
     // 2. HORIZONTAL SCROLL (Kỹ thuật Pinning - Cuộn ngang)
-    const sections = gsap.utils.toArray(".horizontal-item");
+    const sections = gsap.utils.toArray<HTMLElement>(".horizontal-item");
     gsap.to(sections, {
-      xPercent: -100 * (sections.length - 1), // Di chuyển sang trái
+      xPercent: -100 * (sections.length - 1), // Trượt ngang theo số card
       ease: "none",
       scrollTrigger: {
         trigger: ".horizontal-scroll-wrapper",
-        pin: true, // Ghim màn hình lại
-        scrub: 1,  // Mượt mà theo chuột
-        snap: 1 / (sections.length - 1), // Tự động hít vào giữa
-        end: "+=3000", // Kéo dài khoảng cách cuộn ảo
+        start: "top top",          // Khi section chạm đỉnh màn hình
+        pin: true,                 // Ghim section lại
+        scrub: 1,                  // Scroll tới đâu chạy tới đó (mượt 1s)
+        snap: 1 / (sections.length - 1), // Snap từng card
+        anticipatePin: 1,          // Giảm giật khi bắt đầu pin
+        
+        // ✅ Dynamic scroll distance (chuẩn hơn 3000)
+        end: () =>
+          "+=" + window.innerWidth * (sections.length - 1),
       }
     });
 
@@ -61,8 +67,8 @@ export default function Home() {
         backgroundSize: "100% 100%",
         scrollTrigger: {
           trigger: text,
-          start: "top 80%",
-          end: "bottom 20%",
+          start: "top 60%",
+          end: "bottom 40%",
           scrub: true,
         }
       });
@@ -105,7 +111,10 @@ export default function Home() {
       {/* 2. TEXT REVEAL SECTION */}
       <section className="py-32 container mx-auto px-6">
         <h2 className="text-4xl md:text-6xl font-bold leading-tight max-w-4xl">
-          Chúng tôi kiến tạo <span className="highlight-text bg-linear-to-r from-blue-600 to-purple-600 bg-no-repeat bg-size-[0%_100%] bg-bottom-left text-transparent bg-clip-text transition-[background-size]">những trải nghiệm</span> vượt qua giới hạn của <span className="highlight-text bg-linear-to-r from-purple-600 to-pink-600 bg-no-repeat bg-size-[0%_100%] bg-bottom-left text-transparent bg-clip-text transition-[background-size]">vật lý và kỹ thuật số.</span>
+          Chúng tôi kiến tạo 
+          <span className="highlight-text bg-linear-to-r from-blue-600 to-purple-600 bg-no-repeat bg-size-[0%_100%] bg-bottom-left text-transparent bg-clip-text transition-[background-size]"> những trải nghiệm </span>
+           vượt qua giới hạn của 
+           <span className="highlight-text bg-linear-to-r from-purple-600 to-pink-600 bg-no-repeat bg-size-[0%_100%] bg-bottom-left text-transparent bg-clip-text transition-[background-size]"> vật lý và kỹ thuật số.</span>
         </h2>
       </section>
 

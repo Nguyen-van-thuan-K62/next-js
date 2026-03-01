@@ -127,7 +127,7 @@ export default function BlogPage() {
 
           <div className="blog-list grid grid-cols-1 gap-10">
             {posts.map((post) => (
-              <Link href={`/blog/${post.id}`} key={post.id} className="blog-card group flex flex-col md:flex-row gap-6 items-center">
+              <Link href={`/tin-tuc/${post.id}`} key={post.id} className="blog-card group flex flex-col md:flex-row gap-6 items-center">
                 {/* Ảnh Thumbnail */}
                 <div className="w-full md:w-5/12 overflow-hidden rounded-xl h-64 md:h-52 relative">
                   <img 
